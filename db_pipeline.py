@@ -8,16 +8,22 @@ Base de datos: ecommerce_taller (colecciones: ordenes, productos, clientes)
 from __future__ import annotations
 
 import certifi
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 import pandas as pd
 from pymongo import MongoClient
 
-MONGO_URI = "mongodb+srv://estudiante_taller:claseIA@cluster0.wrt7oj0.mongodb.net/"
+load_dotenv(Path(__file__).with_name(".env"))
+MONGO_URI = os.environ.get("MONGODB_URI", "")
 DB_NAME = "ecommerce_taller"
 
 
 def get_mongo_client(uri: str = MONGO_URI, timeout_ms: int = 8000) -> MongoClient:
     """Crea y retorna un cliente de MongoDB Atlas con TLS verificado vía certifi."""
-    return MongoClient(uri, serverSelectionTimeoutMS=timeout_ms, tlsCAFile=certifi.where())
+    if not uri:
+        raise ValueError("Configura MONGODB_URI en .env o en los secrets de Streamlit.")
+    return MongoClient(uri, serverSelectionTimeoutMS=timeout_ms, tlsCAFile=certifi.where(), retryWrites=False)
 
 
 def construir_pipeline_voc() -> list[dict]:
