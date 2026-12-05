@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Actividad 5: Monitor Ejecutivo de Voz del Cliente (VoC) — Grupo 6</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-body: Georgia, "Times New Roman", Times, serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: Consolas, "Courier New", monospace;
+
+            --color-primary: #1e3a8a;
+            --color-primary-soft: #2563eb;
+            --color-link: #1d4ed8;
+            --color-link-border: #93c5fd;
+
+            --color-text-main: #1e293b;
+            --color-text-muted: #475569;
+            --color-text-light: #64748b;
+
+            --color-border-subtle: #e2e8f0;
+            --color-border-mid: #cbd5e1;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: #f1f5f9;
+            color: var(--color-text-main);
+            line-height: 1.5;
+            font-size: 9.5pt;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .print-toolbar {
+            max-width: 820px;
+            margin: 1rem auto 0;
+            display: flex;
+            justify-content: flex-end;
+            font-family: var(--font-sans);
+        }
+
+        .btn-print {
+            padding: 0.45rem 0.9rem;
+            border: 1px solid var(--color-border-mid);
+            background: #ffffff;
+            color: var(--color-primary);
+            font-size: 8.5pt;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-print:hover {
+            background: #f8fafc;
+        }
+
+        /* CONTENEDOR PRINCIPAL DEL DOCUMENTO */
+        .document-wrapper {
+            max-width: 820px;
+            margin: 1rem auto 2rem;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--color-border-subtle);
+        }
+
+        .doc-page {
+            padding: 2.5rem 3rem 2.5rem 3rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-break {
+            page-break-after: always;
+            break-after: page;
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        /* ENCABEZADOS DE PÁGINA (RUNNING HEADER APA 7) */
+        .apa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--color-border-subtle);
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.4rem;
+            font-family: var(--font-sans);
+        }
+
+        .running-head {
+            font-size: 7.5pt;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+        }
+
+        .page-num {
+            font-size: 8.5pt;
+            font-weight: bold;
+            color: var(--color-primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ENCABEZADO / PORTADA APA 7 */
+        .cover-block {
+            text-align: center;
+            padding: 1.5rem 0 2rem;
+            margin-bottom: 1.75rem;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .cover-group-kicker {
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--color-primary-soft);
+            margin-bottom: 0.9rem;
+        }
+
+        .cover-title {
+            font-size: 1.62rem;
+            font-weight: bold;
+            line-height: 1.35;
+            margin-bottom: 0.9rem;
+            color: var(--color-primary);
+            padding: 0 0.75rem;
+        }
+
+        .cover-subtitle {
+            font-size: 1.02rem;
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--color-text-muted);
+            margin-bottom: 1.65rem;
+            padding: 0 1.25rem;
+        }
+
+        .cover-metadata {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid var(--color-border-subtle);
+            font-size: 9.4pt;
+            line-height: 1.55;
+            color: var(--color-text-main);
+        }
+
+        .cover-metadata .student-name {
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 10.6pt;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.15rem;
+        }
+
+        .cover-metadata .cover-role {
+            font-family: var(--font-sans);
+            font-size: 8.6pt;
+            font-weight: 600;
+            color: var(--color-text-muted);
+        }
+
+        .cover-metadata .cover-date {
+            font-size: 8.9pt;
+            color: var(--color-text-light);
+            margin-top: 0.15rem;
+        }
+
+        .cover-author-note {
+            margin-top: auto;
+            text-align: left;
+            border-top: 2px solid var(--color-primary);
+            padding-top: 1.25rem;
+            font-size: 8.8pt;
+            line-height: 1.55;
+        }
+
+        .cover-author-note-title {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            font-size: 9.5pt;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .cover-author-note p {
+            margin-bottom: 0.75rem;
+            text-align: justify;
+        }
+
+        .author-links-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .author-links-list li {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            padding-left: 0.75rem;
+            border-left: 2px solid var(--color-border-mid);
+        }
+
+        .author-link-label {
+            font-family: var(--font-sans);
+            font-size: 8.2pt;
+            font-weight: 700;
+            color: var(--color-text-main);
+        }
+
+        .author-links-list a.apa-link {
+            font-family: var(--font-mono);
+            font-size: 7.8pt;
+            font-weight: 500;
+            word-break: normal;
+            overflow-wrap: anywhere;
+            width: fit-content;
+        }
+
+        /* ENLACES Y CÓDIGO */
+        a.apa-link {
+            color: var(--color-link);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid var(--color-link-border);
+            word-break: break-all;
+        }
+
+        a.apa-link:hover {
+            border-bottom-color: var(--color-link);
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.85em;
+            color: var(--color-primary);
+        }
+
+        /* JERARQUÍA DE TÍTULOS APA 7 */
+        h2.apa-h2 {
+            font-size: 1.03rem;
+            font-weight: bold;
+            text-align: left;
+            margin-top: 1.15rem;
+            margin-bottom: 0.45rem;
+            color: var(--color-primary);
+            border-bottom: 1.5px solid var(--color-border-subtle);
+            padding-bottom: 0.2rem;
+        }
+
+        h3.apa-h3 {
+            font-size: 0.94rem;
+            font-weight: bold;
+            font-style: italic;
+            text-align: left;
+            margin-top: 0.8rem;
+            margin-bottom: 0.35rem;
+            color: var(--color-primary-soft);
+        }
+
+        p {
+            margin-bottom: 0.6rem;
+            text-align: justify;
+            color: var(--color-text-main);
+        }
+
+        ul.apa-list {
+            margin: 0.35rem 0 0.7rem 1.4rem;
+            color: var(--color-text-main);
+        }
+
+        ul.apa-list li {
+            margin-bottom: 0.3rem;
+            text-align: justify;
+        }
+
+        /* TABLAS EN FORMATO APA 7 */
+        .table-caption {
+            margin-top: 0.85rem;
+            margin-bottom: 0.35rem;
+            font-size: 9pt;
+        }
+
+        .table-caption .table-num {
+            display: block;
+            font-weight: bold;
+            color: var(--color-primary);
+            font-family: var(--font-sans);
+        }
+
+        .table-caption .table-title {
+            display: block;
+            font-style: italic;
+            color: var(--color-text-muted);
+        }
+
+        table.apa-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-top: 2px solid var(--color-primary);
+            border-bottom: 2px solid var(--color-primary);
+            margin-bottom: 0.35rem;
+            font-family: var(--font-sans);
+            font-size: 8.3pt;
+        }
+
+        table.apa-table th,
+        table.apa-table td {
+            padding: 0.48rem 0.55rem;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        table.apa-table th {
+            font-weight: 700;
+            color: var(--color-primary);
+            border-bottom: 1.5px solid var(--color-border-mid);
+            background-color: #f8fafc;
+        }
+
+        table.apa-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-note {
+            font-size: 8pt;
+            color: var(--color-text-muted);
+            font-style: italic;
+            margin-bottom: 0.85rem;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+
+            .print-toolbar {
+                display: none;
+            }
+
+            .document-wrapper {
+                margin: 0;
+                max-width: 100%;
+                box-shadow: none;
+                border: none;
+            }
+
+            .doc-page {
+                padding: 1.5rem 2rem;
+                min-height: auto;
+            }
+
+            .page-break {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="print-toolbar">
+        <button type="button" class="btn-print" onclick="window.print()">Imprimir / Exportar PDF</button>
+    </div>
+
+    <div class="document-wrapper">
+        <!-- ==================== PÁGINA 1: PORTADA + ARQUITECTURA Y PIPELINE MONGODB ==================== -->
+        <section class="doc-page page-break">
+            <div class="apa-header">
+                <span class="running-head">MONITOR EJECUTIVO DE VOZ DEL CLIENTE (VOC) — GRUPO 6</span>
+                <span class="page-num">1</span>
+            </div>
+
+            <div class="cover-block">
+                <div class="cover-group-kicker">Grupo 6 · Actividad 5</div>
+                <h1 class="cover-title">
+                    Monitor Ejecutivo de Voz del Cliente (VoC): Priorización de Mejoras de Producto y Postventa sobre
+                    <code>ecommerce_taller</code>
+                </h1>
+                <p class="cover-subtitle">
+                    Pipeline Analítico en MongoDB Atlas, Modelado NLP No Supervisado (NMF, LDA, MiniBatchKMeans) y
+                    Sistema de Soporte a Decisiones en Streamlit Cloud
+                </p>
+
+                <div class="cover-metadata">
+                    <div class="student-name">Yerson Bautista · Johan Sierra · Briam Torres</div>
+                    <div class="cover-role">Célula de Calidad de Producto, CX &amp; Postventa</div>
+                    <div>Especialización en Inteligencia Artificial — Semestre 1<br />Ciencia de Datos y Aprendizaje
+                        Automático para la Toma de Decisiones</div>
+                    <div class="cover-date">Docente: Jairo Enrique Alba Talero · 5 de diciembre de 2026</div>
+                </div>
+            </div>
+
+            <h2 class="apa-h2" style="margin-top: 0;">Arquitectura Grupal y Desglose de Entregables</h2>
+
+            <p>
+                El proyecto aborda la priorización ejecutiva de mejoras de producto y servicio postventa a partir de
+                reseñas de clientes almacenadas en la base de datos <code>ecommerce_taller</code> en MongoDB Atlas
+                (colecciones <code>ordenes</code>, <code>productos</code> y <code>clientes</code>). La solución integra
+                extracción y agregación NoSQL reproducible, modelado de lenguaje natural no supervisado y un tablero
+                prescriptivo desplegado en línea en
+                <a class="apa-link" href="https://actividad5grupo6.streamlit.app/" target="_blank"
+                    rel="noopener">https://actividad5grupo6.streamlit.app/</a>.
+            </p>
+
+            <div class="table-caption">
+                <span class="table-num">Tabla 1</span>
+                <span class="table-title">Distribución de responsabilidades del Grupo 6, artefactos entregados y
+                    acceso público</span>
+            </div>
+            <table class="apa-table">
+                <thead>
+                    <tr>
+                        <th>Integrante</th>
+                        <th>Artefacto Principal</th>
+                        <th>Responsabilidad y Entregable</th>
+                        <th>Enlace Público</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Briam Torres</strong><br />(Persona 1)</td>
+                        <td><code>db_pipeline.py</code><br /><code>requirements.txt</code></td>
+                        <td><strong>Ingeniería de Datos NoSQL:</strong> Conexión segura con <code>pymongo</code> y
+                            <code>certifi</code>, agregación en Atlas, auditoría de calidad y cálculo de recompra sin
+                            duplicación.</td>
+                        <td>
+                            GitHub: <a class="apa-link"
+                                href="https://github.com/BriamTorres/Actividad5_NoSupervisado/blob/main/db_pipeline.py"
+                                target="_blank" rel="noopener">db_pipeline.py</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yerson Bautista</strong><br />(Persona 2)</td>
+                        <td><code>Grupo6_VoC_No_Supervisado.ipynb</code><br /><code>modelo_voc_grupo6.joblib</code></td>
+                        <td><strong>Modelado NLP No Supervisado:</strong> Vectorización TF-IDF, entrenamiento y
+                            validación de NMF, LDA y MiniBatchKMeans; notebook ejecutado y reporte HTML.</td>
+                        <td>
+                            Web HTML: <a class="apa-link"
+                                href="https://github.com/BriamTorres/Actividad5_NoSupervisado/blob/main/Grupo6_VoC_No_Supervisado.html"
+                                target="_blank" rel="noopener">Grupo6_VoC_No_Supervisado.html</a><br />
+                            Colab: <a class="apa-link"
+                                href="https://colab.research.google.com/github/BriamTorres/Actividad5_NoSupervisado/blob/main/Grupo6_VoC_No_Supervisado.ipynb"
+                                target="_blank" rel="noopener">Ejecutar Notebook</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Johan Sierra</strong><br />(Persona 3)</td>
+                        <td><code>app_voc.py</code><br /><code>voc_logic.py</code><br /><code>tests/test_voc.py</code></td>
+                        <td><strong>Aplicación DSS y Calidad:</strong> Interfaz Streamlit de 4 pestañas, reglas de
+                            decisión, simulador de ROI, modo respaldo y suite de pruebas reproducibles.</td>
+                        <td>
+                            App en Vivo: <a class="apa-link" href="https://actividad5grupo6.streamlit.app/"
+                                target="_blank" rel="noopener">actividad5grupo6.streamlit.app</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="table-note">Nota. Todos los artefactos se encuentran integrados en la rama principal de
+                BriamTorres/Actividad5_NoSupervisado.</p>
+
+            <h2 class="apa-h2">1. Fase 1: Pipeline de Extracción y Auditoría en MongoDB Atlas (<code>db_pipeline.py</code>)</h2>
+            <p>
+                La función <code>cargar_dataset_voc()</code> ejecuta un pipeline de agregación de solo lectura en MongoDB
+                Atlas utilizando verificación TLS mediante <code>certifi</code> y credenciales externalizadas en variables
+                de entorno o Streamlit Secrets (<code>MONGODB_URI</code>). Para evitar inflación monetaria en órdenes con
+                múltiples ítems, el pipeline conserva una única fila por orden y consolida la categoría principal y el
+                precio base promedio.
+            </p>
+
+            <div class="table-caption">
+                <span class="table-num">Tabla 2</span>
+                <span class="table-title">Indicadores de cobertura y hallazgos de calidad verificados en la lectura
+                    en vivo</span>
+            </div>
+            <table class="apa-table">
+                <thead>
+                    <tr>
+                        <th>Indicador Auditado</th>
+                        <th>Valor Verificado</th>
+                        <th>Tratamiento Técnico en el Pipeline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Órdenes únicas con reseña</strong></td>
+                        <td><strong>1,353 registros</strong></td>
+                        <td>Unicidad garantizada por <code>id_orden</code>; impide doble conteo de exposición
+                            monetaria.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Entregas negativas marcadas</strong></td>
+                        <td><strong>85 órdenes</strong></td>
+                        <td>Señal operativa derivada para cruzar tiempos de entrega con insatisfacción textual.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Órdenes sin ciudad registrada</strong></td>
+                        <td><strong>43 órdenes</strong></td>
+                        <td>Imputación explícita como <code>Sin Ciudad</code> para preservar trazabilidad en filtros.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Montos nulos y precios</strong></td>
+                        <td>Conversión segura</td>
+                        <td>Montos inválidos o nulos se registran en auditoría y se suman como <code>0.0</code> u.m. sin
+                            interrumpir el cálculo.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ==================== PÁGINA 2: MODELADO NLP, DSS STREAMLIT Y CONCLUSIONES ==================== -->
+        <section class="doc-page">
+            <div class="apa-header">
+                <span class="running-head">MONITOR EJECUTIVO DE VOZ DEL CLIENTE (VOC) — GRUPO 6</span>
+                <span class="page-num">2</span>
+            </div>
+
+            <h2 class="apa-h2" style="margin-top: 0;">2. Fase 2: Modelado NLP No Supervisado
+                (<code>Grupo6_VoC_No_Supervisado.ipynb</code>)</h2>
+            <p>
+                Sobre los comentarios preprocesados (normalización alfabética en minúsculas) se construyó una matriz
+                <strong>TF-IDF</strong> y se evaluaron tres enfoques no supervisados: <strong>NMF</strong> (Factorización
+                de Matrices No Negativas), <strong>LDA</strong> (Latent Dirichlet Allocation) y
+                <strong>MiniBatchKMeans</strong>. El cuaderno se ejecutó íntegramente (11 celdas de código sin errores)
+                y los modelos, tablas agregadas y etiquetas de negocio quedaron serializados en
+                <code>modelo_voc_grupo6.joblib</code> bajo <code>scikit-learn 1.9.1</code>.
+            </p>
+
+            <div class="table-caption">
+                <span class="table-num">Tabla 3</span>
+                <span class="table-title">Resumen técnico de los modelos no supervisados evaluados y seleccionados</span>
+            </div>
+            <table class="apa-table">
+                <thead>
+                    <tr>
+                        <th>Modelo / Componente</th>
+                        <th>Configuración</th>
+                        <th>Métricas y Comportamiento Observado</th>
+                        <th>Rol en el Sistema</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>NMF (Ganador)</strong></td>
+                        <td>4 tópicos latentes</td>
+                        <td>Convergió en <strong>94 iteraciones</strong> (máximo 500); pesos normalizados por fila.</td>
+                        <td>Clasificación temática interpretable de reseñas en vivo.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MiniBatchKMeans</strong></td>
+                        <td>Segmentación sobre espacio NMF</td>
+                        <td>Silueta = <strong>0.465</strong> · Davies–Bouldin = <strong>0.715</strong> · ARI medio =
+                            <strong>0.293</strong>.</td>
+                        <td>Validación de cohesión interna de clústeres (métrica geométrica).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LDA</strong></td>
+                        <td>Modelo probabilístico paralelo</td>
+                        <td>Entrenado sobre el mismo vocabulario TF-IDF para contraste de tópicos.</td>
+                        <td>Referencia comparativa en el cuaderno y contrato del artefacto.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 class="apa-h2">3. Fase 3: Sistema de Soporte a Decisiones en Streamlit (<code>app_voc.py</code>)</h2>
+            <p>
+                La aplicación consume <code>modelo_voc_grupo6.joblib</code> <strong>sin reentrenarlo</strong> y consulta
+                MongoDB Atlas en tiempo real (con caché de hasta 3 minutos y respaldo explícito si falla la conexión).
+                Además, corrige el sesgo de <code>argmax</code> sobre vectores nulos: las reseñas sin señal en el
+                vocabulario (3 casos en la base actual) se marcan para revisión manual en lugar de asignarse al primer
+                tópico. El tablero organiza la toma de decisiones en cuatro módulos:
+            </p>
+
+            <ul class="apa-list">
+                <li><strong>Priorización:</strong> Matriz interactiva de frecuencia frente a exposición histórica
+                    asociada (en u.m.), umbrales ajustables, ranking por tópico, agenda de revisión, palabras clave y
+                    exportación a CSV.</li>
+                <li><strong>Recompra y calidad:</strong> Comparativa por categoría principal, calificación media, tasa
+                    de falta de recompra, recurrencia de calificaciones bajas (1–2 estrellas) y auditoría de datos.</li>
+                <li><strong>Nueva reseña:</strong> Clasificador interactivo con ejemplos sintéticos, pesos NMF
+                    relativos, cobertura de vocabulario y acción sugerida; rechaza entradas vacías, extensas o sin señal.
+                </li>
+                <li><strong>Escenarios y límites:</strong> Simulador financiero de intervenciones (fracción abordada,
+                    recuperación de recompra, margen y costo) que calcula ingresos potenciales, contribución, resultado
+                    neto, ROI y punto de equilibrio, transparentando las limitaciones metodológicas.</li>
+            </ul>
+            <p>
+                Toda la lógica de inferencia y cálculo (<code>voc_logic.py</code>) fue verificada mediante pruebas
+                unitarias automatizadas (<code>tests/test_voc.py</code>) y validación integral de contrato y respaldo
+                (<code>scripts/verificar_app.py</code>, registrada en <code>validacion_parte3.json</code>).
+            </p>
+
+            <h2 class="apa-h2">4. Conclusiones</h2>
+            <p>
+                La integración por capas —extracción agregada sin duplicados en MongoDB Atlas, modelado NLP reproducible
+                con NMF e interfaz prescriptiva en Streamlit— transforma reseñas no estructuradas en prioridades de
+                negocio cuantificables. Separar el entrenamiento del artefacto (<code>.joblib</code>) de la inferencia y
+                reglas de negocio en producción garantiza estabilidad, trazabilidad y rigor analítico para la toma de
+                decisiones ejecutivas.
+            </p>
+
+            <div class="cover-author-note" style="margin-top: 1.5rem;">
+                <div class="cover-author-note-title">Nota del Equipo y Enlaces de Visualización Pública</div>
+                <p>
+                    El presente documento consolida la entrega grupal de la Actividad 5 (Grupo 6) sobre la base de datos
+                    <code>ecommerce_taller</code> en MongoDB Atlas. La aplicación interactiva, el código fuente y los
+                    cuadernos analíticos se encuentran disponibles públicamente en los siguientes enlaces:
+                </p>
+                <ul class="author-links-list">
+                    <li>
+                        <span class="author-link-label">Aplicación Interactiva en Vivo (Streamlit Community Cloud)</span>
+                        <a class="apa-link" href="https://actividad5grupo6.streamlit.app/" target="_blank"
+                            rel="noopener">https://actividad5grupo6.streamlit.app/</a>
+                    </li>
+                    <li>
+                        <span class="author-link-label">Repositorio del Proyecto en GitHub (Grupo 6)</span>
+                        <a class="apa-link" href="https://github.com/BriamTorres/Actividad5_NoSupervisado"
+                            target="_blank" rel="noopener">https://github.com/BriamTorres/Actividad5_NoSupervisado</a>
+                    </li>
+                    <li>
+                        <span class="author-link-label">Cuaderno NLP No Supervisado en Google Colab</span>
+                        <a class="apa-link"
+                            href="https://colab.research.google.com/github/BriamTorres/Actividad5_NoSupervisado/blob/main/Grupo6_VoC_No_Supervisado.ipynb"
+                            target="_blank"
+                            rel="noopener">https://colab.research.google.com/github/BriamTorres/Actividad5_NoSupervisado/blob/main/Grupo6_VoC_No_Supervisado.ipynb</a>
+                    </li>
+                    <li>
+                        <span class="author-link-label">Reporte HTML del Notebook en GitHub</span>
+                        <a class="apa-link"
+                            href="https://github.com/BriamTorres/Actividad5_NoSupervisado/blob/main/Grupo6_VoC_No_Supervisado.html"
+                            target="_blank"
+                            rel="noopener">https://github.com/BriamTorres/Actividad5_NoSupervisado/blob/main/Grupo6_VoC_No_Supervisado.html</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>
