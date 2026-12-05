@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación — Grupo 6: Monitor Ejecutivo de Voz del Cliente (VoC)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0284c7, #1e293b);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    header p { color: #e2e8f0; font-size: 1.05rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .kpi .num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .kpi .label { color: var(--muted); font-size: 0.9rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      color: var(--accent);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    h3 { font-size: 1.05rem; margin: 1rem 0 0.4rem; color: #e2e8f0; }
+    ul { padding-left: 1.25rem; color: #cbd5e1; }
+    li { margin-bottom: 0.45rem; }
+    code {
+      background: #0f172a;
+      color: #7dd3fc;
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .role-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+    .role-card strong { color: var(--accent2); display: block; margin-bottom: 0.4rem; }
+    .alert {
+      background: rgba(245, 158, 11, 0.12);
+      border-left: 4px solid var(--warn);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      color: #fde68a;
+      margin-top: 1rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Grupo 6 • Aprendizaje No Supervisado &amp; MongoDB Atlas</span>
+      <h1>Priorización de Mejoras de Producto y Servicio Postventa (Voz del Cliente)</h1>
+      <p>Solución integral de ingeniería de datos, modelado NLP no supervisado y Sistema de Soporte a la Decisión (DSS) en Streamlit.</p>
+    </header>
+
+    <div class="grid">
+      <div class="kpi">
+        <div class="num">1,353</div>
+        <div class="label">Órdenes con reseña válida en MongoDB Atlas</div>
+      </div>
+      <div class="kpi">
+        <div class="num">85 / 43</div>
+        <div class="label">Anomalías auditadas (entregas negativas / Sin Ciudad)</div>
+      </div>
+      <div class="kpi">
+        <div class="num">NMF (k=4)</div>
+        <div class="label">Modelo ganador frente a LDA y MiniBatchKMeans</div>
+      </div>
+      <div class="kpi">
+        <div class="num">4 Pestañas</div>
+        <div class="label">Monitor Ejecutivo DSS en Streamlit</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. El Problema de Negocio</h2>
+      <p>
+        El equipo de Calidad de Producto, CX y Postventa necesita identificar qué fallas en productos y entregas están provocando
+        calificaciones bajas (1–2 estrellas) y <strong>pérdida de recompra</strong> en las categorías principales
+        (<code>Hogar</code>, <code>Electrónica</code>, <code>Ropa</code>, <code>Deportes</code>), trabajando directamente sobre datos reales
+        con ruido en MongoDB Atlas (<code>ecommerce_taller</code>).
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Arquitectura Colaborativa (3 Personas)</h2>
+      <div class="roles">
+        <div class="role-card">
+          <strong>Persona 1 — Ingeniería de Datos</strong>
+          <ul>
+            <li>Pipeline de agregación en <code>db_pipeline.py</code>.</li>
+            <li>Cruce de <code>ordenes</code>, <code>productos</code> y <code>clientes</code>.</li>
+            <li>Limpieza de <code>precio_base</code>, <code>ciudad: null</code> → <code>'Sin Ciudad'</code> y marcación de <code>entrega_negativa</code>.</li>
+          </ul>
+        </div>
+        <div class="role-card">
+          <strong>Persona 2 — Modelado NLP &amp; ML</strong>
+          <ul>
+            <li>Preprocesamiento de texto en inglés y <code>TfidfVectorizer</code>.</li>
+            <li>Comparación de <code>NMF</code>, <code>LDA</code> y <code>MiniBatchKMeans</code> (<code>k</code> entre 4 y 8).</li>
+            <li>Matriz Impacto vs. Frecuencia y exportación en <code>modelo_voc_grupo6.joblib</code> y <code>Grupo6_VoC_No_Supervisado.html</code>.</li>
+          </ul>
+        </div>
+        <div class="role-card">
+          <strong>Persona 3 — DSS en Streamlit</strong>
+          <ul>
+            <li>Monitor Ejecutivo en <code>app_voc.py</code> y lógica en <code>voc_logic.py</code>.</li>
+            <li>4 pestañas: Matriz de Priorización, Recompra por Categoría, Clasificador en Tiempo Real y Simulador ROI.</li>
+            <li>Pruebas automatizadas en <code>tests/test_voc.py</code> y <code>scripts/verificar_app.py</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Revisión Técnica y Próximo Paso de Ejecución</h2>
+      <ul>
+        <li><strong>Artefactos verificados:</strong> <code>Grupo6_VoC_No_Supervisado.ipynb</code>, <code>Grupo6_VoC_No_Supervisado.html</code>, <code>modelo_voc_grupo6.joblib</code>, <code>app_voc.py</code>, <code>voc_logic.py</code> y <code>validacion_parte3.json</code>.</li>
+        <li><strong>Hallazgo en la revisión local:</strong> Tras el último <code>git pull</code> de Persona 3, <code>db_pipeline.py</code> importa <code>dotenv</code> (<code>python-dotenv</code> ya figura en <code>requirements.txt</code>).</li>
+      </ul>
+      <div class="alert">
+        <strong>Recomendación antes de ejecutar la app o las pruebas:</strong> actualizar el entorno virtual con
+        <code>.\.venv\Scripts\pip.exe install -r requirements.txt</code> y luego lanzar
+        <code>.\.venv\Scripts\streamlit.exe run app_voc.py</code>.
+      </div>
+    </section>
+
+    <footer>
+      Grupo 6 • Actividad 5: Aprendizaje No Supervisado con MongoDB Atlas y Streamlit
+    </footer>
+  </div>
+</body>
+</html>
