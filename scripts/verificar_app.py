@@ -1,4 +1,4 @@
-"""Verifica la entrega de Persona 2 y los flujos reales del DSS de Persona 3.
+"""Verifica la entrega de Persona 2 y los flujos reales del DSS de Sebastian Sierra.
 
 Ejecutar desde la raíz: python scripts/verificar_app.py
 Requiere MONGODB_URI para la verificación en vivo; no escribe en MongoDB.

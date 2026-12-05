@@ -1,4 +1,4 @@
-"""Persona 3 · Monitor Ejecutivo VoC. Ejecutar: streamlit run app_voc.py."""
+"""Sebastian Sierra · Monitor Ejecutivo VoC. Ejecutar: streamlit run app_voc.py."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -389,7 +389,7 @@ def main():
     with tabs[2]:pestaña_clasificador(artifact,topics,categories)
     with tabs[3]:pestaña_simulador(topics,categories,artifact)
     st.divider()
-    st.caption('Briam Torres · Base MongoDB | Yerson Bautista · NLP y modelos | Johan Sierra · DSS Streamlit. Proyecto académico de apoyo a decisiones; no ejecuta políticas sobre clientes.')
+    st.caption('Briam Torres · Base MongoDB | Yerson Bautista · NLP y modelos | Sebastian Sierra · DSS Streamlit. Proyecto académico de apoyo a decisiones; no ejecuta políticas sobre clientes.')
 
 
 if __name__=='__main__':

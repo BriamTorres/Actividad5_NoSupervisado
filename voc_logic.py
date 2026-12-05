@@ -1,4 +1,4 @@
-"""Contrato del artefacto de Persona 2 y cálculos del DSS de Persona 3.
+"""Contrato del artefacto de Persona 2 y cálculos del DSS de Sebastian Sierra.
 
 No entrena modelos, no escribe en MongoDB y no asume causalidad ni una moneda.
 """

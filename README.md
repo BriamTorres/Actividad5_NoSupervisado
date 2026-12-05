@@ -6,7 +6,7 @@ Proyecto grupal de **Priorización de Mejoras de Producto y Servicio Postventa**
 | --- | --- |
 | Briam Torres · Persona 1 | Conexión y agregación en MongoDB, auditoría y estructura inicial. |
 | Yerson Bautista · Persona 2 | TF-IDF, NMF, LDA, MiniBatchKMeans, validación, notebook ejecutado, HTML y modelo. |
-| Johan Sierra · Persona 3 | Aplicación Streamlit, reglas de decisión, simulador, pruebas e integración. |
+| Sebastian Sierra | Aplicación Streamlit, reglas de decisión, simulador, pruebas e integración. |
 
 Repositorio de trabajo: https://github.com/BriamTorres/Actividad5_NoSupervisado
 
@@ -16,7 +16,7 @@ Se verificó la entrega recibida en `b878ff1`: notebook con **11 celdas de códi
 
 El NMF final tiene 4 tópicos y completó 94 iteraciones de un máximo de 500. La búsqueda del notebook contiene avisos de convergencia para algunos candidatos. MiniBatchKMeans reporta silueta 0,465, Davies–Bouldin 0,715 y ARI medio entre semillas 0,293: son métricas internas, no exactitud semántica del clasificador.
 
-## Aplicación de Persona 3
+## Aplicación de Sebastian Sierra
 
 `app_voc.py` carga el artefacto de Persona 2 **sin reentrenarlo** y consulta Atlas a través de `db_pipeline.cargar_dataset_voc()`. Incluye cuatro pestañas:
 
@@ -103,7 +103,7 @@ Con costo cero se informa **ROI no definido**. Se supone una oportunidad de comp
 - `Grupo6_VoC_No_Supervisado.ipynb` y `.html`: análisis de Yerson.
 - `modelo_voc_grupo6.joblib`: vectorizador, modelos y tablas agregadas de Yerson.
 - `app_voc.py`: interfaz Streamlit de Johan.
-- `voc_logic.py`: inferencia, resúmenes y cálculos de negocio de Persona 3.
-- `tests/test_voc.py` y `scripts/verificar_app.py`: controles de Persona 3.
+- `voc_logic.py`: inferencia, resúmenes y cálculos de negocio de Sebastian Sierra.
+- `tests/test_voc.py` y `scripts/verificar_app.py`: controles de Sebastian Sierra.
 - `GUIA_COLABORACION_PROMPTS.md`: división original del trabajo.
 - `6_Proyectos_Decision_No_Supervisado_MongoDB (1).pdf`: enunciado y rúbrica del docente; grupo 6 en página 4.
