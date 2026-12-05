@@ -1,0 +1,11 @@
+streamlit
+joblib
+pandas
+numpy
+scikit-learn
+pymongo
+dnspython
+certifi
+plotly
+nbconvert
+ipykernel
