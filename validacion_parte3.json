@@ -1,0 +1,32 @@
+{
+  "fecha_verificacion_utc": "2026-12-05T14:29:59.201237+00:00",
+  "parte2": {
+    "celdas_codigo": 11,
+    "errores": 0,
+    "archivos_preservados_sha256": {
+      "Grupo6_VoC_No_Supervisado.ipynb": "17805215d09fd8e9107cd5d3501c0d7b2430df1d4a346c6e3a984fbb7893cf23",
+      "Grupo6_VoC_No_Supervisado.html": "edee2950f6cb2073718bc63a5052812c28acdc3083f1c78e2c79909bc35c0d5d",
+      "modelo_voc_grupo6.joblib": "969183cefd6e0b6283cfa41956675245a4db09f1deb44032f67d22c1ac557606"
+    }
+  },
+  "pipeline_vivo": {
+    "resenas": 1353,
+    "ordenes_unicas": 1353,
+    "entregas_negativas": 85,
+    "sin_ciudad": 43
+  },
+  "flujos_verificados": [
+    "cuatro pestañas y tablas guardadas",
+    "reseña vacía rechazada",
+    "ejemplo sintético, pesos NMF y exposición de referencia",
+    "calificación favorable no activa automáticamente un reclamo",
+    "fuera de vocabulario sin asignación falsa de tópico",
+    "ROI de costo cero sin división por cero",
+    "escenario por categoría",
+    "lectura real de MongoDB Atlas y conteo de órdenes sin duplicados",
+    "filtro real de calificaciones bajas",
+    "filtro vacío sin error ni resultados inventados",
+    "falla de MongoDB con respaldo guardado y sin filtrar el error privado"
+  ],
+  "resultado": "correcto"
+}

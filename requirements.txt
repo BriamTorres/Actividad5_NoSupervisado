@@ -2,10 +2,11 @@ streamlit
 joblib
 pandas
 numpy
-scikit-learn
+scikit-learn==1.9.1
 pymongo
 dnspython
 certifi
 plotly
 nbconvert
 ipykernel
+python-dotenv

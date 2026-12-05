@@ -13,3 +13,12 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Credenciales y resultados locales
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.pytest_cache/
+validacion_local/
+*.log
