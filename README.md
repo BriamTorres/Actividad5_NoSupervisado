@@ -17,12 +17,12 @@ Transformar cientos de reseñas textuales en `ordenes.resena` en decisiones gere
 
 ## Estructura del Repositorio
 
-- `db_pipeline.py` — Conexión a MongoDB Atlas (`certifi`) y pipeline del Aggregation Framework (`$match`, `$lookup`, `$unwind`, `$group`, limpieza de `precio_base`, `ciudad: null`, `tiempo_entrega_dias < 0` y cálculo de recompra posterior). *(Base — Persona 1)*
-- `Grupo6_VoC_No_Supervisado.ipynb` — Cuaderno Jupyter con EDA, auditoría de datos sucios, vectorización TF-IDF, modelado NMF / LDA / MiniBatchKMeans, validación y reglas de negocio. *(Base Persona 1 → Completado por Persona 2)*
-- `Grupo6_VoC_No_Supervisado.html` — Exportación HTML ejecutada del cuaderno. *(Persona 2)*
-- `modelo_voc_grupo6.joblib` — Artefacto serializado con vectorizador TF-IDF, modelos de tópicos/clústeres, métricas y resúmenes de impacto económico. *(Persona 2)*
-- `app_voc.py` — Aplicación Streamlit (DSS: Monitor Ejecutivo de Voz del Cliente). *(Persona 3)*
-- `GUIA_COLABORACION_PROMPTS.md` — Guía paso a paso de Git + Prompts listos para copiar y pegar en Antigravity para Persona 2 y Persona 3.
+- `db_pipeline.py` — Conexión a MongoDB Atlas (`certifi`) y pipeline del Aggregation Framework (`$match`, `$lookup`, `$unwind`, `$group`, limpieza de `precio_base`, `ciudad: null`, `tiempo_entrega_dias < 0` y cálculo de recompra posterior). *(Base — Briam Torres)*
+- `Grupo6_VoC_No_Supervisado.ipynb` — Cuaderno Jupyter con EDA, auditoría de datos sucios, vectorización TF-IDF, modelado NMF / LDA / MiniBatchKMeans, validación y reglas de negocio. *(Base Briam Torres → Completado por Yerson Bautista)*
+- `Grupo6_VoC_No_Supervisado.html` — Exportación HTML ejecutada del cuaderno. *(Yerson Bautista)*
+- `modelo_voc_grupo6.joblib` — Artefacto serializado con vectorizador TF-IDF, modelos de tópicos/clústeres, métricas y resúmenes de impacto económico. *(Yerson Bautista)*
+- `app_voc.py` — Aplicación Streamlit (DSS: Monitor Ejecutivo de Voz del Cliente). *(Johan Sierra)*
+- `GUIA_COLABORACION_PROMPTS.md` — Guía paso a paso de Git + Prompts listos para copiar y pegar en Antigravity para Yerson Bautista y Johan Sierra.
 - `requirements.txt` — Dependencias Python del proyecto.
 
 ---
@@ -42,6 +42,6 @@ pip install -r requirements.txt
 # 3. Probar conexión y pipeline de MongoDB Atlas
 python db_pipeline.py
 
-# 4. Ejecutar la aplicación Streamlit (una vez completada por Persona 3)
+# 4. Ejecutar la aplicación Streamlit (una vez completada por Johan Sierra)
 streamlit run app_voc.py
 ```

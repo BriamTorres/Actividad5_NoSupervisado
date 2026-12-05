@@ -10,22 +10,22 @@ Esta guía organiza el desarrollo del proyecto **Grupo 6: Priorización de Mejor
 
 | Turno | Integrante | Qué hace | Archivos que entrega | Acción Git |
 | :--- | :--- | :--- | :--- | :--- |
-| **1** | **Persona 1 (Líder Base)** | Crea este repositorio independiente, `db_pipeline.py` (Aggregation Framework probado en Atlas), `requirements.txt`, `README.md`, `Grupo6_VoC_No_Supervisado.ipynb` (Fase 1) y esta guía. | Base inicial en `main` | `git push -u origin main` |
-| **2** | **Persona 2 (NLP & ML)** | Clona `Actividad5_NoSupervisado`, pega el **Prompt 2** en Antigravity para completar el modelado NLP (`TF-IDF` + `NMF` + `LDA` + `MiniBatchKMeans`), validación, Matriz Impacto vs. Frecuencia, `.joblib` y `.html`. | `Grupo6_VoC_No_Supervisado.ipynb` (ejecutado), `Grupo6_VoC_No_Supervisado.html`, `modelo_voc_grupo6.joblib` | `git add` → `commit` → `git push origin main` |
-| **3** | **Persona 3 (DSS Streamlit)** | Hace `git pull` (o clona luego de Persona 2), pega el **Prompt 3** en Antigravity para construir el Monitor Ejecutivo VoC (`app_voc.py`) conectado a `modelo_voc_grupo6.joblib` y MongoDB Atlas, con simulador de impacto y reglas de negocio. | `app_voc.py`, actualización final de `README.md` | `git add` → `commit` → `git push origin main` |
+| **1** | **Briam Torres (Líder Base)** | Crea este repositorio independiente, `db_pipeline.py` (Aggregation Framework probado en Atlas), `requirements.txt`, `README.md`, `Grupo6_VoC_No_Supervisado.ipynb` (Fase 1) y esta guía. | Base inicial en `main` | `git push -u origin main` |
+| **2** | **Yerson Bautista (NLP & ML)** | Clona `Actividad5_NoSupervisado`, pega el **Prompt de Yerson Bautista** en Antigravity para completar el modelado NLP (`TF-IDF` + `NMF` + `LDA` + `MiniBatchKMeans`), validación, Matriz Impacto vs. Frecuencia, `.joblib` y `.html`. | `Grupo6_VoC_No_Supervisado.ipynb` (ejecutado), `Grupo6_VoC_No_Supervisado.html`, `modelo_voc_grupo6.joblib` | `git add` → `commit` → `git push origin main` |
+| **3** | **Johan Sierra (DSS Streamlit)** | Hace `git pull` (o clona luego de Yerson Bautista), pega el **Prompt de Johan Sierra** en Antigravity para construir el Monitor Ejecutivo VoC (`app_voc.py`) conectado a `modelo_voc_grupo6.joblib` y MongoDB Atlas, con simulador de impacto y reglas de negocio. | `app_voc.py`, actualización final de `README.md` | `git add` → `commit` → `git push origin main` |
 
 ---
 
-## Paso 1 — Persona 1 (Base ya inicializada)
+## Paso 1 — Briam Torres (Base ya inicializada)
 
 La carpeta ya está configurada como repositorio independiente apuntando a `https://github.com/BriamTorres/Actividad5_NoSupervisado.git` en la rama `main`.  
-Una vez hecho el `push` inicial, avisa a **Persona 2** que ya puede clonar el repositorio.
+Una vez hecho el `push` inicial, avisa a **Yerson Bautista** que ya puede clonar el repositorio.
 
 ---
 
-## Paso 2 — Persona 2: Clonar, Modelar NLP y Exportar `.joblib` + `.html`
+## Paso 2 — Yerson Bautista: Clonar, Modelar NLP y Exportar `.joblib` + `.html`
 
-### 2.1 Comandos Git iniciales (Persona 2)
+### 2.1 Comandos Git iniciales (Yerson Bautista)
 
 ```powershell
 git clone https://github.com/BriamTorres/Actividad5_NoSupervisado.git
@@ -35,19 +35,19 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2.2 Prompt para copiar y pegar en Antigravity (Persona 2)
+### 2.2 Prompt para copiar y pegar en Antigravity (Yerson Bautista)
 
 Abre la carpeta `Actividad5_NoSupervisado` en Antigravity, copia todo el bloque siguiente y pégalo tal cual:
 
 ```text
-Estoy trabajando como Persona 2 en el proyecto del Grupo 6 ("Priorización de Mejoras de Producto y Servicio Postventa - Voz del Cliente") en este repositorio `Actividad5_NoSupervisado`.
+Estoy trabajando como Yerson Bautista (integrante 2) en el proyecto del Grupo 6 ("Priorización de Mejoras de Producto y Servicio Postventa - Voz del Cliente") en este repositorio `Actividad5_NoSupervisado`.
 
 Ya existe la base en la raíz del proyecto:
 - `db_pipeline.py` (conexión a MongoDB Atlas `ecommerce_taller` y pipeline de agregación probado que extrae 1,353 reseñas con cruce a `productos` y `clientes`, limpieza de `precio_base`, `ciudad: null` -> `'Sin Ciudad'`, `entrega_negativa` y `tuvo_recompra`).
 - `Grupo6_VoC_No_Supervisado.ipynb` (con la Fase 1 ya creada).
 - `6_Proyectos_Decision_No_Supervisado_MongoDB (1).pdf` (en la página 4 están los requisitos y la rúbrica del Grupo 6).
 
-Tu tarea es completar `Grupo6_VoC_No_Supervisado.ipynb`, ejecutarlo de principio a fin sin errores y generar los artefactos para que Persona 3 construya la app Streamlit:
+Tu tarea es completar `Grupo6_VoC_No_Supervisado.ipynb`, ejecutarlo de principio a fin sin errores y generar los artefactos para que Johan Sierra construya la app Streamlit:
 
 1. **Fase 2 — Preprocesamiento NLP (TF-IDF)**:
    - Limpia `comentario` (minúsculas, signos, stopwords en inglés ya que las reseñas de la BD están en inglés; justifica técnicamente `ngram_range`, `min_df`, `max_df`, `sublinear_tf=True` y manejo de sesgo).
@@ -69,7 +69,7 @@ Tu tarea es completar `Grupo6_VoC_No_Supervisado.ipynb`, ejecutarlo de principio
 Verifica que `modelo_voc_grupo6.joblib` y `Grupo6_VoC_No_Supervisado.html` queden creados y funcionales.
 ```
 
-### 2.3 Comandos Git al finalizar (Persona 2)
+### 2.3 Comandos Git al finalizar (Yerson Bautista)
 
 ```powershell
 git status
@@ -78,13 +78,13 @@ git commit -m "feat: modelado NLP (TF-IDF, NMF, LDA, MiniBatchKMeans), joblib y 
 git push origin main
 ```
 
-Cuando termine el `push`, avisa a **Persona 3**.
+Cuando termine el `push`, avisa a **Johan Sierra**.
 
 ---
 
-## Paso 3 — Persona 3: Pull, Construcción del DSS en Streamlit y Entrega Final
+## Paso 3 — Johan Sierra: Pull, Construcción del DSS en Streamlit y Entrega Final
 
-### 3.1 Comandos Git iniciales (Persona 3)
+### 3.1 Comandos Git iniciales (Johan Sierra)
 
 Si aún no has clonado el repo:
 ```powershell
@@ -104,16 +104,16 @@ pip install -r requirements.txt
 
 Verifica que ya existan `modelo_voc_grupo6.joblib` y `Grupo6_VoC_No_Supervisado.html` en la raíz de la carpeta.
 
-### 3.2 Prompt para copiar y pegar en Antigravity (Persona 3)
+### 3.2 Prompt para copiar y pegar en Antigravity (Johan Sierra)
 
 Abre la carpeta `Actividad5_NoSupervisado` en Antigravity, copia todo el bloque siguiente y pégalo tal cual:
 
 ```text
-Estoy trabajando como Persona 3 en el proyecto del Grupo 6 ("Priorización de Mejoras de Producto y Servicio Postventa - Voz del Cliente") en este repositorio `Actividad5_NoSupervisado`.
+Estoy trabajando como Johan Sierra (integrante 3) en el proyecto del Grupo 6 ("Priorización de Mejoras de Producto y Servicio Postventa - Voz del Cliente") en este repositorio `Actividad5_NoSupervisado`.
 
 Ya están listos en la raíz del proyecto:
 - `db_pipeline.py` (pipeline MongoDB Atlas con `cargar_dataset_voc()`).
-- `modelo_voc_grupo6.joblib` (artefacto entrenado por Persona 2 con TF-IDF, NMF, LDA, MiniBatchKMeans, etiquetas de tópicos y tablas de impacto).
+- `modelo_voc_grupo6.joblib` (artefacto entrenado por Yerson Bautista con TF-IDF, NMF, LDA, MiniBatchKMeans, etiquetas de tópicos y tablas de impacto).
 - `Grupo6_VoC_No_Supervisado.ipynb` y `Grupo6_VoC_No_Supervisado.html`.
 - `6_Proyectos_Decision_No_Supervisado_MongoDB (1).pdf` (en la página 4 están los requisitos y la rúbrica del Grupo 6).
 
@@ -138,7 +138,7 @@ Tu tarea es construir la aplicación Streamlit `app_voc.py` (**Monitor Ejecutivo
 Finalmente, actualiza `README.md` si hace falta con las instrucciones exactas para ejecutar `app_voc.py`, y prueba que `streamlit run app_voc.py` arranque sin errores.
 ```
 
-### 3.3 Comandos Git finales (Persona 3)
+### 3.3 Comandos Git finales (Johan Sierra)
 
 ```powershell
 # Probar la app antes de subir
